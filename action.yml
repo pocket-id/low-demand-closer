@@ -1,0 +1,42 @@
+name: Low Demand Closer
+description: Close issues that have not met configurable demand thresholds.
+author: Pocket ID
+
+inputs:
+  github-token:
+    description: GitHub token with issues:write permission.
+    required: false
+    default: ${{ github.token }}
+  label:
+    description: Only consider issues with this label.
+    required: false
+    default: needs more upvotes
+  issue-type:
+    description: Only consider issues with this GitHub issue type. Leave empty to disable issue type filtering.
+    required: false
+    default: Feature
+  rules:
+    description: JSON array of demand rules. A rule has months, upvotes, and operator values.
+    required: false
+    default: '[{"months":6,"upvotes":5,"operator":"<="},{"months":12,"upvotes":10,"operator":"<"}]'
+  dry-run:
+    description: Log matching issues without closing them.
+    required: false
+    default: "false"
+  comment:
+    description: Comment template posted before closing. Supports {{policy}}, {{upvotes}}, {{label}}, and {{reason}}.
+    required: false
+    default: |
+      This issue is being closed because it hasn't received enough upvotes to indicate sufficient demand.
+
+      As a small team working on this project in our free time, we have to be very selective about what we build and maintain. We prioritize features and improvements that show clear demand from the community.
+
+      This request matches our {{policy}} ({{reason}}), currently has {{upvotes}} upvotes, and still has the {{label}} label.
+
+runs:
+  using: node24
+  main: dist/main.js
+
+branding:
+  icon: thumbs-up
+  color: blue

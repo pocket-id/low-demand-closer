@@ -1,0 +1,16 @@
+{
+  "name": "low-demand-closer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Close low-demand GitHub issues based on age and upvote thresholds.",
+  "type": "commonjs",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "check": "npm run build && node --check dist/main.js && node --check dist/policy.js",
+    "test": "npm run build && node --test"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.0.0"
+  }
+}
